@@ -669,6 +669,10 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" class="btn" id="contactItBtn" title="ติดต่อฝ่าย IT" aria-label="ติดต่อฝ่าย IT">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="hide-sm">ติดต่อฝ่าย IT</span>
+          </button>
           <button type="button" class="btn" id="themeToggleBtn" title="สลับโหมดกลางวัน / กลางคืน" aria-label="สลับโหมดกลางวัน / กลางคืน">
             <span id="themeIcon"></span>
             <span class="hide-sm" id="themeLabel">กลางคืน</span>
@@ -702,10 +706,40 @@
           </button>
         </form>
         <div class="disclaimer">
-          ขับเคลื่อนโดย Google Gemini AI • หากเป็นปัญหาฮาร์ดแวร์หรือสิทธิ์ระบบ กรุณาติดต่อฝ่าย IT
+          ขับเคลื่อนโดย Google Gemini AI • หากเป็นปัญหาฮาร์ดแวร์หรือสิทธิ์ระบบ กรุณา
+          <button type="button" id="contactItLink" style="background:none;border:none;color:var(--primary);cursor:pointer;font:inherit;text-decoration:underline;padding:0">ติดต่อฝ่าย IT</button>
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- Contact IT Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal">
+      <h3 id="contactModalTitle">ติดต่อฝ่าย IT Support</h3>
+      <p>หาก AI ไม่สามารถแก้ไขปัญหาได้ หรือเป็นปัญหาด้านฮาร์ดแวร์/สิทธิ์การใช้งาน กรุณาติดต่อเจ้าหน้าที่ผ่านช่องทางด้านล่างครับ</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0">
+        <div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">โทรศัพท์ / เบอร์ภายใน</div>
+          <div style="font-size:15px;font-weight:600;color:var(--text)">02-XXX-XXXX (ต่อ 100)</div>
+        </div>
+        <div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">อีเมล</div>
+          <div style="font-size:15px;font-weight:600;color:var(--text)">it-support@company.com</div>
+        </div>
+        <div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">LINE / แชทองค์กร</div>
+          <div style="font-size:15px;font-weight:600;color:var(--text)">@it-support</div>
+        </div>
+        <div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px">เวลาทำการ</div>
+          <div style="font-size:14px;font-weight:500;color:var(--text)">จันทร์ - ศุกร์ เวลา 08:30 - 17:30 น.</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="closeContactBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
   </div>
 
   <!-- Settings Modal -->
@@ -820,6 +854,10 @@
     });
 
     const settingsModal = document.getElementById("settingsModal");
+    const contactModal = document.getElementById("contactModal");
+    const contactItBtn = document.getElementById("contactItBtn");
+    const contactItLink = document.getElementById("contactItLink");
+    const closeContactBtn = document.getElementById("closeContactBtn");
     const openSettingsBtn = document.getElementById("openSettingsBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const saveKeyBtn = document.getElementById("saveKeyBtn");
@@ -1194,6 +1232,13 @@
     closeModalBtn.addEventListener("click", closeModal);
     settingsModal.addEventListener("click", (e) => {
       if (e.target === settingsModal) closeModal();
+    });
+
+    contactItBtn.addEventListener("click", () => contactModal.classList.add("open"));
+    contactItLink.addEventListener("click", () => contactModal.classList.add("open"));
+    closeContactBtn.addEventListener("click", () => contactModal.classList.remove("open"));
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) contactModal.classList.remove("open");
     });
 
     saveKeyBtn.addEventListener("click", () => {
